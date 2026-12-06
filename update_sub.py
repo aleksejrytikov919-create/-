@@ -302,4 +302,16 @@ def main():
 
     verified.sort(key=lambda x: x[0])
     final_links = [item[1] for item in verified]
-    print
+    print(f"Итого отобрано: {len(final_links)} узлов")
+
+    if final_links:
+        b64_sub = base64.b64encode("\n".join(final_links).encode("utf-8")).decode("utf-8")
+        with open("sub.txt", "w", encoding="utf-8") as f:
+            f.write(b64_sub)
+        print("Файл sub.txt обновлен.")
+    else:
+        print("Рабочих узлов не найдено, старый sub.txt сохранен.")
+
+
+if __name__ == "__main__":
+    main()
